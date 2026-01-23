@@ -1,0 +1,33 @@
+server:
+  port: 9411
+
+spring:
+  application:
+    name: acp-tracing
+
+# Zipkin Storage Configuration
+zipkin:
+  storage:
+    type: mem
+    # For production, use MySQL or Elasticsearch
+    # type: mysql
+    # mysql:
+    #   host: localhost
+    #   port: 3306
+    #   username: root
+    #   password: password
+    #   db: zipkin
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  tracing:
+    sampling:
+      probability: 1.0
+
+# Disable Zipkin self-tracing
+  zipkin:
+    tracing:
+      endpoint: ""

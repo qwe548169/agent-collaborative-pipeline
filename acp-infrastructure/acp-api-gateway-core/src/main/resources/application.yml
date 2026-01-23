@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: acp-api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        # Example route configuration
+        - id: core-services-route
+          uri: lb://acp-core-services
+          predicates:
+            - Path=/api/core/**
+          filters:
+            - StripPrefix=2
+        - id: agents-route
+          uri: lb://acp-agents
+          predicates:
+            - Path=/api/agents/**
+          filters:
+            - StripPrefix=2
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

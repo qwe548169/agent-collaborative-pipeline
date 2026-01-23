@@ -1,0 +1,9 @@
+server:
+  port: 9151
+spring:
+  application:
+    name: acp-agent-testing
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
