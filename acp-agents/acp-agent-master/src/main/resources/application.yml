@@ -1,0 +1,49 @@
+server:
+  port: 9100
+
+spring:
+  application:
+    name: acp-agent-master
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# ========================================
+# 智能体主控配置
+# ========================================
+# 本模块作为所有智能体的协调中心
+# 负责任务分发、流程编排、状态监控
+# 端口 9100 象征其在智能体集群中的领导地位
+# ========================================
+
+agent:
+  master:
+    # 智能体服务列表
+    agents:
+      requirement: acp-agent-requirement
+      architecture: acp-agent-architecture
+      frontend: acp-agent-frontend
+      backend: acp-agent-backend
+      data: acp-agent-data
+      testing: acp-agent-testing
+      deployment: acp-agent-deployment
+    # 任务超时配置（秒）
+    timeout:
+      default: 300
+      requirement: 600
+      architecture: 900
+      testing: 1200

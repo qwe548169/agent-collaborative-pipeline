@@ -18,12 +18,21 @@
     <description>Intelligent agents execution layer - specialized agent microservices</description>
 
     <modules>
+        <!--智能体主控 - 协调所有智能体-->
+        <module>acp-agent-master</module>
+        <!--需求分析智能体-->
         <module>acp-agent-requirement</module>
+        <!--架构设计智能体-->
         <module>acp-agent-architecture</module>
+        <!--前端开发智能体-->
         <module>acp-agent-frontend</module>
+        <!--后端开发智能体-->
         <module>acp-agent-backend</module>
+        <!--数据层开发智能体-->
         <module>acp-agent-data</module>
+        <!--测试智能体-->
         <module>acp-agent-testing</module>
+        <!--部署智能体-->
         <module>acp-agent-deployment</module>
     </modules>
 </project>
