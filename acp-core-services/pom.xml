@@ -21,7 +21,13 @@
         <!-- Internal Dependencies -->
         <dependency>
             <groupId>com.acp</groupId>
-            <artifactId>acp-infrastructure</artifactId>
+            <artifactId>acp-common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.acp</groupId>
+            <artifactId>acp-persistence</artifactId>
             <version>${project.version}</version>
         </dependency>
 

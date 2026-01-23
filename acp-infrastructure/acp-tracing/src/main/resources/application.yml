@@ -5,29 +5,30 @@ spring:
   application:
     name: acp-tracing
 
-# Zipkin Storage Configuration
-zipkin:
-  storage:
-    type: mem
-    # For production, use MySQL or Elasticsearch
-    # type: mysql
-    # mysql:
-    #   host: localhost
-    #   port: 3306
-    #   username: root
-    #   password: password
-    #   db: zipkin
+  # Distributed tracing configuration
+  sleuth:
+    sampler:
+      probability: 1.0
 
 management:
   endpoints:
     web:
       exposure:
-        include: health,info,prometheus
+        include: health,info,metrics
+  metrics:
+    enabled: true
   tracing:
     sampling:
       probability: 1.0
 
-# Disable Zipkin self-tracing
-  zipkin:
-    tracing:
-      endpoint: ""
+# ========================================
+# Micrometer Tracing 分布式追踪
+# ========================================
+# 本模块提供分布式追踪基础配置
+# 所有微服务可以基于此配置启用追踪功能
+#
+# 可选集成方案：
+# 1. Zipkin: docker run -d -p 9411:9411 openzipkin/zipkin
+# 2. Jaeger: docker run -d -p 16686:16686 jaegertracing/all-in-one
+# 3. AWS X-Ray: 配置 AWS 凭证和端点
+# ========================================

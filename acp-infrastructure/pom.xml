@@ -28,7 +28,7 @@
         <module>acp-common</module>
         <!--数据库连接、MyBatis/JPA公共配置-->
         <module>acp-persistence</module>
-        <!--Sleuth + Zipkin集成，追踪请求链路-->
+        <!--分布式链路追踪-->
         <module>acp-tracing</module>
     </modules>
 </project>

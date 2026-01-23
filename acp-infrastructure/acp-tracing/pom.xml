@@ -15,11 +15,10 @@
     <packaging>jar</packaging>
 
     <name>ACP Tracing</name>
-    <description>Distributed tracing - Sleuth + Zipkin integration</description>
+    <description>Distributed tracing - Micrometer Tracing configuration module</description>
 
     <properties>
         <spring-cloud.version>2023.0.0</spring-cloud.version>
-        <zipkin.version>2.24.3</zipkin.version>
     </properties>
 
     <dependencies>
@@ -35,42 +34,10 @@
             <artifactId>spring-boot-starter</artifactId>
         </dependency>
 
-        <!-- Spring Boot Web -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
-
-        <!-- Micrometer Tracing (replaces Sleuth in Spring Boot 3.x) -->
+        <!-- Micrometer Tracing (core tracing support) -->
         <dependency>
             <groupId>io.micrometer</groupId>
             <artifactId>micrometer-tracing-bridge-brave</artifactId>
-        </dependency>
-
-        <!-- Zipkin Reporter -->
-        <dependency>
-            <groupId>io.zipkin.reporter2</groupId>
-            <artifactId>zipkin-reporter-brave</artifactId>
-        </dependency>
-
-        <!-- Zipkin Server (for running Zipkin) -->
-        <dependency>
-            <groupId>io.zipkin.java</groupId>
-            <artifactId>zipkin-server</artifactId>
-            <version>${zipkin.version}</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>org.springframework.boot</groupId>
-                    <artifactId>spring-boot-starter-log4j2</artifactId>
-                </exclusion>
-            </exclusions>
-        </dependency>
-
-        <!-- Zipkin UI -->
-        <dependency>
-            <groupId>io.zipkin.java</groupId>
-            <artifactId>zipkin-autoconfigure-ui</artifactId>
-            <version>${zipkin.version}</version>
         </dependency>
 
         <!-- Spring Boot Actuator -->
