@@ -1,0 +1,351 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "resultType": "deployment-result",
+  "version": "1.0.0",
+  "description": "部署任务结果，由Deployment Agent生成，提交给Master Agent",
+
+  "metadata": {
+    "taskId": "string",
+    "projectId": "string",
+    "projectName": "string",
+    "agentRole": "deployment-agent",
+    "completedBy": "deployment-agent",
+    "completedAt": "ISO 8601 timestamp",
+    "duration": "number (seconds)"
+  },
+
+  "status": {
+    "overall": "completed|failed|partial",
+    "message": "string",
+    "deploymentSuccessful": "boolean"
+  },
+
+  "outputs": {
+    "dockerfiles": {
+      "frontend": "frontend/Dockerfile",
+      "backend": "backend/Dockerfile",
+      "allCreated": "boolean"
+    },
+
+    "composeFiles": {
+      "main": "docker-compose.yml",
+      "monitoring": "docker-compose.monitoring.yml",
+      "allCreated": "boolean"
+    },
+
+    "nginxConfig": {
+      "basic": "docker/nginx/nginx.conf",
+      "ssl": "docker/nginx/nginx-ssl.conf",
+      "allCreated": "boolean"
+    },
+
+    "deploymentScripts": {
+      "deployment": "scripts/deploy.sh",
+      "sslSetup": "scripts/setup-ssl.sh",
+      "backup": "scripts/backup.sh",
+      "rollback": "scripts/rollback.sh",
+      "allCreated": "boolean",
+      "allExecutable": "boolean"
+    },
+
+    "configuration": {
+      "envExample": ".env.example",
+      "gitignore": ".gitignore",
+      "allCreated": "boolean"
+    },
+
+    "monitoring": {
+      "prometheus": "docker/prometheus/prometheus.yml",
+      "grafanaDashboards": ["string"],
+      "lokiConfig": "docker/loki/config.yaml",
+      "allCreated": "boolean"
+    },
+
+    "cicd": {
+      "ci": ".github/workflows/ci.yml",
+      "cd": ".github/workflows/cd.yml",
+      "allCreated": "boolean"
+    },
+
+    "documentation": {
+      "deployment": "docs/DEPLOYMENT.md",
+      "troubleshooting": "docs/TROUBLESHOOTING.md",
+      "monitoring": "docs/MONITORING.md",
+      "allCreated": "boolean"
+    }
+  },
+
+  "qualityReport": {
+    "dockerImageBuilt": {
+      "passed": "boolean",
+      "frontend": {
+        "built": "boolean",
+        "imageSize": "string (e.g., 45MB)",
+        "buildTime": "number (seconds)"
+      },
+      "backend": {
+        "built": "boolean",
+        "imageSize": "string (e.g., 280MB)",
+        "buildTime": "number (seconds)"
+      }
+    },
+
+    "servicesStarted": {
+      "passed": "boolean",
+      "services": {
+        "frontend": {
+          "started": "boolean",
+          "status": "string",
+          "uptime": "number (seconds)"
+        },
+        "backend": {
+          "started": "boolean",
+          "status": "string",
+          "uptime": "number (seconds)"
+        },
+        "database": {
+          "started": "boolean",
+          "status": "string",
+          "uptime": "number (seconds)"
+        },
+        "cache": {
+          "started": "boolean",
+          "status": "string",
+          "uptime": "number (seconds)"
+        }
+      }
+    },
+
+    "healthCheckPassed": {
+      "passed": "boolean",
+      "services": [
+        {
+          "name": "string",
+          "healthy": "boolean",
+          "endpoint": "string",
+          "responseTime": "number (ms)",
+          "message": "string"
+        }
+      ],
+      "allHealthy": "boolean"
+    },
+
+    "accessibilityVerified": {
+      "passed": "boolean",
+      "frontend": {
+        "accessible": "boolean",
+        "url": "string",
+        "statusCode": "number",
+        "responseTime": "number (ms)"
+      },
+      "backendApi": {
+        "accessible": "boolean",
+        "url": "string",
+        "statusCode": "number",
+        "responseTime": "number (ms)"
+      },
+      "healthEndpoint": {
+        "accessible": "boolean",
+        "url": "string",
+        "statusCode": "number",
+        "response": "object"
+      }
+    },
+
+    "sslConfigured": {
+      "passed": "boolean",
+      "enabled": "boolean",
+      "certificate": {
+        "type": "string (e.g., Let's Encrypt)",
+        "issuer": "string",
+        "expiryDate": "string (ISO 8601)",
+        "daysUntilExpiry": "number"
+      },
+      "httpsWorking": "boolean",
+      "httpRedirect": "boolean"
+    },
+
+    "monitoringSetup": {
+      "passed": "boolean",
+      "prometheus": {
+        "running": "boolean",
+        "accessible": "boolean",
+        "targetsUp": "number"
+      },
+      "grafana": {
+        "running": "boolean",
+        "accessible": "boolean",
+        "dashboardsInstalled": "number"
+      },
+      "loki": {
+        "running": "boolean",
+        "accessible": "boolean",
+        "logsCollecting": "boolean"
+      }
+    },
+
+    "securityChecks": {
+      "passed": "boolean",
+      "checks": {
+        "strongPasswords": "boolean",
+        "noHardcodedSecrets": "boolean",
+        "envFileNotCommitted": "boolean",
+        "httpsEnabled": "boolean",
+        "nonRootUser": "boolean",
+        "firewallConfigured": "boolean",
+        "sensitivePorts": "boolean"
+      },
+      "violations": ["string"]
+    },
+
+    "performanceChecks": {
+      "passed": "boolean",
+      "checks": {
+        "gzipEnabled": "boolean",
+        "staticCaching": "boolean",
+        "jvmOptimized": "boolean",
+        "connectionPoolConfigured": "boolean",
+        "redisConfigured": "boolean"
+      }
+    }
+  },
+
+  "deploymentInfo": {
+    "environment": "string (development|staging|production)",
+    "infrastructure": "string (docker-compose|kubernetes|cloud)",
+    "version": "string",
+    "deployedAt": "ISO 8601 timestamp",
+    "deployedBy": "string",
+    "gitCommit": "string (SHA)",
+    "gitBranch": "string"
+  },
+
+  "accessInfo": {
+    "frontend": "string (URL)",
+    "api": "string (URL)",
+    "healthCheck": "string (URL)",
+    "grafana": "string (URL)",
+    "prometheus": "string (URL)"
+  },
+
+  "humanCheckpoint": {
+    "required": true,
+    "status": "pending|approved|rejected",
+    "reviewedBy": "string",
+    "reviewedAt": "ISO 8601 timestamp",
+    "comments": "string",
+    "decision": "approve|rollback|fix_and_redeploy"
+  },
+
+  "execution": {
+    "startTime": "ISO 8601 timestamp",
+    "endTime": "ISO 8601 timestamp",
+    "duration": "number (seconds)",
+    "steps": [
+      {
+        "step": "string",
+        "status": "completed|failed|skipped",
+        "duration": "number (seconds)",
+        "message": "string"
+      }
+    ]
+  },
+
+  "errors": [
+    {
+      "code": "string",
+      "message": "string",
+      "severity": "error|warning|info",
+      "step": "string",
+      "timestamp": "ISO 8601 timestamp"
+    }
+  ]
+}
+
+/*
+==========================================
+模板使用说明
+==========================================
+
+本模板由Deployment Agent填充后生成具体的部署结果。
+
+关键字段:
+
+status.deploymentSuccessful:
+  - 部署是否成功
+  - 只有所有检查通过才能为true
+
+qualityReport.dockerImageBuilt:
+  - Docker镜像是否构建成功
+  - 前端和后端镜像都必须构建成功
+
+qualityReport.servicesStarted:
+  - 所有服务是否启动成功
+  - frontend, backend, database, cache
+
+qualityReport.healthCheckPassed:
+  - 最重要的检查！
+  - 所有服务的健康检查必须通过
+  - allHealthy必须为true
+
+qualityReport.accessibilityVerified:
+  - 前端、后端API、健康检查端点是否可访问
+  - 所有都必须返回正确的状态码
+
+qualityReport.sslConfigured:
+  - SSL证书是否配置
+  - HTTPS是否工作
+  - HTTP是否重定向到HTTPS
+
+qualityReport.monitoringSetup:
+  - 监控服务是否运行
+  - Prometheus, Grafana, Loki
+
+qualityReport.securityChecks:
+  - 安全检查
+  - 强密码、无硬编码、HTTPS、非root用户等
+
+deploymentInfo:
+  - 部署信息
+  - 环境、版本、时间、Git信息
+
+accessInfo:
+  - 访问地址
+  - 前端、API、监控面板
+
+humanCheckpoint.decision:
+  - approve: 批准上线
+  - rollback: 回滚
+  - fix_and_redeploy: 修复后重新部署
+
+==========================================
+部署验证步骤:
+
+1. Docker镜像构建成功
+2. 所有服务启动成功
+3. 所有服务健康检查通过
+4. 前端可访问
+5. 后端API可访问
+6. 健康检查端点可访问
+7. SSL配置正确（如果启用）
+8. 监控服务运行正常
+9. 安全检查通过
+
+只有所有步骤都通过，部署才算成功。
+
+==========================================
+使用流程:
+
+1. Deployment Agent接收任务包
+2. Deployment Agent生成Docker配置和脚本
+3. Deployment Agent执行部署
+4. Deployment Agent验证部署
+5. Deployment Agent填充本模板
+6. Deployment Agent提交结果给Master Agent
+7. Master Agent验证部署结果
+8. Master Agent提交给人类审核
+9. 人类审核并更新humanCheckpoint字段
+10. 如果审核通过，项目正式上线！
+
+==========================================
+*/

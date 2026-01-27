@@ -1,0 +1,257 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "taskType": "requirement-analysis",
+  "version": "1.0.0",
+  "description": "需求分析任务包，由Master Agent生成，交给Requirement Agent执行",
+
+  "metadata": {
+    "taskId": "{{TASK_ID}}",
+    "projectId": "{{PROJECT_ID}}",
+    "projectName": "{{PROJECT_NAME}}",
+    "createdBy": "master-agent",
+    "assignedTo": "requirement-agent",
+    "createdAt": "{{TIMESTAMP}}",
+    "priority": "{{PRIORITY}}",
+    "estimatedHours": {{ESTIMATED_HOURS}}
+  },
+
+  "input": {
+    "userRequirement": {
+      "description": "用户原始需求描述",
+      "content": "{{USER_REQUIREMENT}}",
+      "attachments": [
+        {
+          "type": "{{ATTACHMENT_TYPE}}",
+          "name": "{{ATTACHMENT_NAME}}",
+          "path": "{{ATTACHMENT_PATH}}",
+          "description": "{{ATTACHMENT_DESCRIPTION}}"
+        }
+      ]
+    },
+
+    "businessContext": {
+      "industry": "{{INDUSTRY}}",
+      "targetUsers": "{{TARGET_USERS}}",
+      "businessGoals": [
+        "{{BUSINESS_GOAL_1}}",
+        "{{BUSINESS_GOAL_2}}"
+      ],
+      "constraints": [
+        {
+          "type": "{{CONSTRAINT_TYPE}}",
+          "description": "{{CONSTRAINT_DESCRIPTION}}"
+        }
+      ]
+    },
+
+    "existingSystem": {
+      "hasExistingSystem": {{HAS_EXISTING_SYSTEM}},
+      "systemDescription": "{{SYSTEM_DESCRIPTION}}",
+      "integrationPoints": [
+        {
+          "system": "{{SYSTEM_NAME}}",
+          "type": "{{INTEGRATION_TYPE}}",
+          "description": "{{INTEGRATION_DESCRIPTION}}"
+        }
+      ]
+    }
+  },
+
+  "expectedOutput": {
+    "prd": {
+      "format": "markdown",
+      "sections": [
+        "项目概述",
+        "用户画像",
+        "功能需求",
+        "非功能需求",
+        "业务流程",
+        "数据需求",
+        "接口需求",
+        "UI/UX需求",
+        "约束条件",
+        "验收标准"
+      ],
+      "outputPath": "{{OUTPUT_PATH}}/PRD.md"
+    },
+
+    "userStories": {
+      "format": "json",
+      "structure": {
+        "storyId": "string",
+        "title": "string",
+        "asA": "string",
+        "iWant": "string",
+        "soThat": "string",
+        "acceptanceCriteria": ["string"],
+        "priority": "high|medium|low",
+        "estimatedPoints": "number"
+      },
+      "outputPath": "{{OUTPUT_PATH}}/user-stories.json"
+    },
+
+    "functionalRequirements": {
+      "format": "json",
+      "structure": {
+        "requirementId": "string",
+        "category": "string",
+        "title": "string",
+        "description": "string",
+        "priority": "must|should|could|wont",
+        "dependencies": ["string"]
+      },
+      "outputPath": "{{OUTPUT_PATH}}/functional-requirements.json"
+    },
+
+    "nonFunctionalRequirements": {
+      "format": "json",
+      "categories": [
+        "performance",
+        "security",
+        "scalability",
+        "reliability",
+        "usability",
+        "maintainability"
+      ],
+      "outputPath": "{{OUTPUT_PATH}}/non-functional-requirements.json"
+    }
+  },
+
+  "guidelines": {
+    "mustFollow": [
+      "遵循《协同开发协议》中的需求分析规范",
+      "使用标准的用户故事格式（As a... I want... So that...）",
+      "明确区分功能需求和非功能需求",
+      "为每个需求分配优先级（MoSCoW方法）",
+      "识别需求之间的依赖关系",
+      "确保需求可测试、可验证"
+    ],
+    "shouldConsider": [
+      "用户体验和易用性",
+      "系统可扩展性",
+      "安全性和隐私保护",
+      "性能要求",
+      "国际化和本地化需求",
+      "无障碍访问要求"
+    ],
+    "outputQuality": [
+      "PRD文档结构清晰、内容完整",
+      "用户故事覆盖所有核心功能",
+      "需求描述准确、无歧义",
+      "优先级划分合理",
+      "验收标准明确可执行"
+    ]
+  },
+
+  "validation": {
+    "requiredFiles": [
+      "PRD.md",
+      "user-stories.json",
+      "functional-requirements.json",
+      "non-functional-requirements.json"
+    ],
+    "qualityChecks": [
+      {
+        "check": "PRD包含所有必需章节",
+        "severity": "error"
+      },
+      {
+        "check": "每个用户故事都有验收标准",
+        "severity": "error"
+      },
+      {
+        "check": "功能需求有明确的优先级",
+        "severity": "error"
+      },
+      {
+        "check": "非功能需求包含性能和安全要求",
+        "severity": "warning"
+      }
+    ]
+  },
+
+  "humanCheckpoint": {
+    "required": true,
+    "description": "需求分析完成后，必须由人类审核PRD和需求文档",
+    "checkpoints": [
+      "PRD是否准确反映了用户需求",
+      "功能需求是否完整",
+      "优先级划分是否合理",
+      "非功能需求是否充分",
+      "验收标准是否明确"
+    ],
+    "approvalRequired": true
+  },
+
+  "contextSharing": {
+    "sharedWith": [
+      "architecture-agent",
+      "frontend-agent",
+      "backend-agent",
+      "data-agent",
+      "testing-agent"
+    ],
+    "sharedArtifacts": [
+      "PRD.md",
+      "user-stories.json",
+      "functional-requirements.json",
+      "non-functional-requirements.json"
+    ]
+  }
+}
+
+/*
+==========================================
+模板使用说明
+==========================================
+
+本模板由Master Agent填充后生成具体的需求分析任务包。
+
+占位符说明:
+
+任务元数据:
+  {{TASK_ID}}               - 任务唯一标识
+  {{PROJECT_ID}}            - 项目ID
+  {{PROJECT_NAME}}          - 项目名称
+  {{TIMESTAMP}}             - 任务创建时间戳
+  {{PRIORITY}}              - 任务优先级（high/medium/low）
+  {{ESTIMATED_HOURS}}       - 预估工时
+
+输入信息:
+  {{USER_REQUIREMENT}}      - 用户原始需求描述
+  {{ATTACHMENT_TYPE}}       - 附件类型（document/image/prototype等）
+  {{ATTACHMENT_NAME}}       - 附件名称
+  {{ATTACHMENT_PATH}}       - 附件路径
+  {{ATTACHMENT_DESCRIPTION}} - 附件描述
+
+业务上下文:
+  {{INDUSTRY}}              - 行业领域
+  {{TARGET_USERS}}          - 目标用户群体
+  {{BUSINESS_GOAL_1}}       - 业务目标1
+  {{BUSINESS_GOAL_2}}       - 业务目标2
+  {{CONSTRAINT_TYPE}}       - 约束类型（budget/time/technology等）
+  {{CONSTRAINT_DESCRIPTION}} - 约束描述
+
+现有系统:
+  {{HAS_EXISTING_SYSTEM}}   - 是否有现有系统（true/false）
+  {{SYSTEM_DESCRIPTION}}    - 现有系统描述
+  {{SYSTEM_NAME}}           - 集成系统名称
+  {{INTEGRATION_TYPE}}      - 集成类型（API/Database/File等）
+  {{INTEGRATION_DESCRIPTION}} - 集成描述
+
+输出路径:
+  {{OUTPUT_PATH}}           - 输出文件路径
+
+==========================================
+使用流程:
+
+1. Master Agent接收用户需求
+2. Master Agent填充本模板的所有占位符
+3. Master Agent将任务包发送给Requirement Agent
+4. Requirement Agent执行需求分析
+5. Requirement Agent生成PRD和需求文档
+6. 人类审核需求文档
+7. 审核通过后，进入架构设计阶段
+
+==========================================
+*/

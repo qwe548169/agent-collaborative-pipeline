@@ -1,0 +1,698 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "{{PROJECT_NAME}} UI规范",
+  "version": "1.0.0",
+  "description": "本UI规范由Architecture Agent设计，Master Agent生成。Frontend Agent必须严格遵守此规范开发前端界面。",
+
+  "metadata": {
+    "projectId": "{{PROJECT_ID}}",
+    "projectName": "{{PROJECT_NAME}}",
+    "framework": "{{FRAMEWORK}}",
+    "uiLibrary": "{{UI_LIBRARY}}",
+    "stateManagement": "{{STATE_MANAGEMENT}}",
+    "buildTool": "{{BUILD_TOOL}}"
+  },
+
+  "theme": {
+    "primaryColor": "{{PRIMARY_COLOR}}",
+    "secondaryColor": "{{SECONDARY_COLOR}}",
+    "successColor": "#52c41a",
+    "warningColor": "#faad14",
+    "errorColor": "#f5222d",
+    "infoColor": "#1890ff",
+
+    "textColors": {
+      "primary": "rgba(0, 0, 0, 0.85)",
+      "secondary": "rgba(0, 0, 0, 0.65)",
+      "disabled": "rgba(0, 0, 0, 0.25)",
+      "placeholder": "rgba(0, 0, 0, 0.45)"
+    },
+
+    "backgroundColors": {
+      "body": "#f0f2f5",
+      "component": "#ffffff",
+      "hover": "#fafafa",
+      "disabled": "#f5f5f5"
+    },
+
+    "borderRadius": {
+      "small": "2px",
+      "default": "4px",
+      "large": "8px"
+    },
+
+    "spacing": {
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px",
+      "xl": "32px",
+      "xxl": "48px"
+    },
+
+    "typography": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+      "fontSize": {
+        "xs": "12px",
+        "sm": "14px",
+        "base": "16px",
+        "lg": "18px",
+        "xl": "20px",
+        "xxl": "24px"
+      },
+      "fontWeight": {
+        "normal": 400,
+        "medium": 500,
+        "semibold": 600,
+        "bold": 700
+      }
+    }
+  },
+
+  "responsive": {
+    "breakpoints": {
+      "xs": "480px",
+      "sm": "576px",
+      "md": "768px",
+      "lg": "992px",
+      "xl": "1200px",
+      "xxl": "1600px"
+    },
+    "containerMaxWidth": {
+      "sm": "540px",
+      "md": "720px",
+      "lg": "960px",
+      "xl": "1140px",
+      "xxl": "1320px"
+    }
+  },
+
+  "layout": {
+    "type": "{{LAYOUT_TYPE}}",
+    "description": "{{LAYOUT_DESCRIPTION}}",
+
+    "header": {
+      "height": "64px",
+      "backgroundColor": "#001529",
+      "logo": {
+        "width": "120px",
+        "position": "left"
+      },
+      "navigation": {
+        "position": "center",
+        "items": [
+          {
+            "key": "{{nav_key}}",
+            "label": "{{NAV_LABEL}}",
+            "path": "{{NAV_PATH}}",
+            "icon": "{{NAV_ICON}}"
+          }
+        ]
+      },
+      "userMenu": {
+        "position": "right",
+        "items": ["profile", "settings", "logout"]
+      }
+    },
+
+    "sidebar": {
+      "width": "200px",
+      "collapsedWidth": "80px",
+      "collapsible": true,
+      "theme": "dark",
+      "menu": [
+        {
+          "key": "{{menu_key}}",
+          "label": "{{MENU_LABEL}}",
+          "icon": "{{MENU_ICON}}",
+          "path": "{{MENU_PATH}}",
+          "children": [
+            {
+              "key": "{{submenu_key}}",
+              "label": "{{SUBMENU_LABEL}}",
+              "path": "{{SUBMENU_PATH}}"
+            }
+          ]
+        }
+      ]
+    },
+
+    "content": {
+      "padding": "24px",
+      "backgroundColor": "#f0f2f5",
+      "minHeight": "calc(100vh - 64px - 69px)"
+    },
+
+    "footer": {
+      "height": "69px",
+      "backgroundColor": "#f0f2f5",
+      "textAlign": "center",
+      "content": "{{FOOTER_TEXT}}"
+    }
+  },
+
+  "routing": {
+    "mode": "history",
+    "base": "/",
+    "routes": [
+      {
+        "path": "/",
+        "component": "{{HomePage}}",
+        "exact": true,
+        "meta": {
+          "title": "{{PAGE_TITLE}}",
+          "requiresAuth": false
+        }
+      },
+      {
+        "path": "/{{resource_path}}",
+        "component": "{{ResourceListPage}}",
+        "exact": true,
+        "meta": {
+          "title": "{{RESOURCE_NAME}}列表",
+          "requiresAuth": true,
+          "permission": "{{PERMISSION}}"
+        }
+      },
+      {
+        "path": "/{{resource_path}}/create",
+        "component": "{{ResourceCreatePage}}",
+        "exact": true,
+        "meta": {
+          "title": "创建{{RESOURCE_NAME}}",
+          "requiresAuth": true,
+          "permission": "{{PERMISSION}}"
+        }
+      },
+      {
+        "path": "/{{resource_path}}/:id",
+        "component": "{{ResourceDetailPage}}",
+        "exact": true,
+        "meta": {
+          "title": "{{RESOURCE_NAME}}详情",
+          "requiresAuth": true,
+          "permission": "{{PERMISSION}}"
+        }
+      },
+      {
+        "path": "/{{resource_path}}/:id/edit",
+        "component": "{{ResourceEditPage}}",
+        "exact": true,
+        "meta": {
+          "title": "编辑{{RESOURCE_NAME}}",
+          "requiresAuth": true,
+          "permission": "{{PERMISSION}}"
+        }
+      },
+      {
+        "path": "/login",
+        "component": "LoginPage",
+        "exact": true,
+        "meta": {
+          "title": "登录",
+          "requiresAuth": false
+        }
+      },
+      {
+        "path": "/403",
+        "component": "ForbiddenPage",
+        "exact": true,
+        "meta": {
+          "title": "无权限"
+        }
+      },
+      {
+        "path": "/404",
+        "component": "NotFoundPage",
+        "exact": true,
+        "meta": {
+          "title": "页面不存在"
+        }
+      }
+    ]
+  },
+
+  "pages": {
+    "{{ResourceListPage}}": {
+      "type": "list",
+      "title": "{{RESOURCE_NAME}}管理",
+      "description": "{{PAGE_DESCRIPTION}}",
+
+      "toolbar": {
+        "search": {
+          "enabled": true,
+          "placeholder": "搜索{{RESOURCE_NAME}}",
+          "fields": ["{{field1}}", "{{field2}}"]
+        },
+        "filters": [
+          {
+            "field": "{{filter_field}}",
+            "label": "{{FILTER_LABEL}}",
+            "type": "select",
+            "options": [
+              {"label": "{{OPTION_LABEL}}", "value": "{{OPTION_VALUE}}"}
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "key": "create",
+            "label": "新建{{RESOURCE_NAME}}",
+            "type": "primary",
+            "icon": "PlusOutlined",
+            "permission": "{{PERMISSION}}"
+          },
+          {
+            "key": "export",
+            "label": "导出",
+            "type": "default",
+            "icon": "ExportOutlined",
+            "permission": "{{PERMISSION}}"
+          }
+        ]
+      },
+
+      "table": {
+        "columns": [
+          {
+            "key": "{{field_key}}",
+            "title": "{{COLUMN_TITLE}}",
+            "dataIndex": "{{field_name}}",
+            "width": "{{WIDTH}}",
+            "sorter": true,
+            "render": "{{RENDER_TYPE}}"
+          }
+        ],
+        "rowActions": [
+          {
+            "key": "view",
+            "label": "查看",
+            "icon": "EyeOutlined",
+            "permission": "{{PERMISSION}}"
+          },
+          {
+            "key": "edit",
+            "label": "编辑",
+            "icon": "EditOutlined",
+            "permission": "{{PERMISSION}}"
+          },
+          {
+            "key": "delete",
+            "label": "删除",
+            "icon": "DeleteOutlined",
+            "danger": true,
+            "confirm": "确定要删除吗？",
+            "permission": "{{PERMISSION}}"
+          }
+        ],
+        "pagination": {
+          "pageSize": 20,
+          "pageSizeOptions": [10, 20, 50, 100],
+          "showSizeChanger": true,
+          "showQuickJumper": true,
+          "showTotal": true
+        }
+      }
+    },
+
+    "{{ResourceDetailPage}}": {
+      "type": "detail",
+      "title": "{{RESOURCE_NAME}}详情",
+      "description": "{{PAGE_DESCRIPTION}}",
+
+      "sections": [
+        {
+          "title": "基本信息",
+          "fields": [
+            {
+              "key": "{{field_key}}",
+              "label": "{{FIELD_LABEL}}",
+              "type": "text",
+              "span": 12
+            }
+          ]
+        }
+      ],
+
+      "actions": [
+        {
+          "key": "edit",
+          "label": "编辑",
+          "type": "primary",
+          "permission": "{{PERMISSION}}"
+        },
+        {
+          "key": "delete",
+          "label": "删除",
+          "type": "danger",
+          "confirm": "确定要删除吗？",
+          "permission": "{{PERMISSION}}"
+        },
+        {
+          "key": "back",
+          "label": "返回",
+          "type": "default"
+        }
+      ]
+    },
+
+    "{{ResourceFormPage}}": {
+      "type": "form",
+      "title": "{{FORM_TITLE}}",
+      "description": "{{PAGE_DESCRIPTION}}",
+      "layout": "horizontal",
+      "labelCol": {"span": 6},
+      "wrapperCol": {"span": 14},
+
+      "fields": [
+        {
+          "name": "{{field_name}}",
+          "label": "{{FIELD_LABEL}}",
+          "type": "input",
+          "required": true,
+          "rules": [
+            {"required": true, "message": "请输入{{FIELD_LABEL}}"},
+            {"min": 2, "max": 50, "message": "长度在2-50个字符"}
+          ],
+          "placeholder": "请输入{{FIELD_LABEL}}"
+        },
+        {
+          "name": "{{email_field}}",
+          "label": "{{FIELD_LABEL}}",
+          "type": "input",
+          "required": true,
+          "rules": [
+            {"required": true, "message": "请输入{{FIELD_LABEL}}"},
+            {"type": "email", "message": "请输入有效的邮箱地址"}
+          ],
+          "placeholder": "user@example.com"
+        },
+        {
+          "name": "{{select_field}}",
+          "label": "{{FIELD_LABEL}}",
+          "type": "select",
+          "required": true,
+          "rules": [
+            {"required": true, "message": "请选择{{FIELD_LABEL}}"}
+          ],
+          "options": [
+            {"label": "{{OPTION_LABEL}}", "value": "{{OPTION_VALUE}}"}
+          ],
+          "placeholder": "请选择{{FIELD_LABEL}}"
+        },
+        {
+          "name": "{{date_field}}",
+          "label": "{{FIELD_LABEL}}",
+          "type": "datePicker",
+          "required": false,
+          "format": "YYYY-MM-DD",
+          "placeholder": "请选择日期"
+        },
+        {
+          "name": "{{textarea_field}}",
+          "label": "{{FIELD_LABEL}}",
+          "type": "textarea",
+          "required": false,
+          "rows": 4,
+          "maxLength": 500,
+          "showCount": true,
+          "placeholder": "请输入{{FIELD_LABEL}}"
+        },
+        {
+          "name": "{{switch_field}}",
+          "label": "{{FIELD_LABEL}}",
+          "type": "switch",
+          "required": false,
+          "checkedChildren": "是",
+          "unCheckedChildren": "否"
+        }
+      ],
+
+      "actions": [
+        {
+          "key": "submit",
+          "label": "提交",
+          "type": "primary",
+          "htmlType": "submit"
+        },
+        {
+          "key": "reset",
+          "label": "重置",
+          "type": "default",
+          "htmlType": "reset"
+        },
+        {
+          "key": "cancel",
+          "label": "取消",
+          "type": "default"
+        }
+      ]
+    }
+  },
+
+  "components": {
+    "Button": {
+      "defaultSize": "middle",
+      "defaultType": "default",
+      "loadingDelay": 200
+    },
+    "Input": {
+      "defaultSize": "middle",
+      "allowClear": true
+    },
+    "Select": {
+      "defaultSize": "middle",
+      "allowClear": true,
+      "showSearch": true,
+      "filterOption": true
+    },
+    "Table": {
+      "defaultSize": "middle",
+      "bordered": false,
+      "showHeader": true,
+      "rowKey": "id"
+    },
+    "Form": {
+      "validateMessages": {
+        "required": "${label}是必填项",
+        "types": {
+          "email": "${label}格式不正确",
+          "number": "${label}必须是数字"
+        },
+        "string": {
+          "min": "${label}至少${min}个字符",
+          "max": "${label}最多${max}个字符"
+        }
+      }
+    },
+    "Modal": {
+      "centered": true,
+      "maskClosable": false,
+      "keyboard": true
+    },
+    "Message": {
+      "duration": 3,
+      "maxCount": 3,
+      "top": 24
+    },
+    "Notification": {
+      "duration": 4.5,
+      "placement": "topRight"
+    }
+  },
+
+  "stateManagement": {
+    "tool": "{{STATE_MANAGEMENT}}",
+    "structure": {
+      "auth": {
+        "description": "用户认证状态",
+        "state": {
+          "user": "当前用户信息",
+          "token": "JWT Token",
+          "permissions": "用户权限列表",
+          "isAuthenticated": "是否已登录"
+        },
+        "actions": ["login", "logout", "refreshToken", "updateProfile"]
+      },
+      "{{resource}}": {
+        "description": "{{RESOURCE_NAME}}状态管理",
+        "state": {
+          "list": "{{RESOURCE_NAME}}列表",
+          "current": "当前{{RESOURCE_NAME}}",
+          "loading": "加载状态",
+          "pagination": "分页信息"
+        },
+        "actions": [
+          "fetch{{ResourceName}}List",
+          "fetch{{ResourceName}}ById",
+          "create{{ResourceName}}",
+          "update{{ResourceName}}",
+          "delete{{ResourceName}}"
+        ]
+      }
+    }
+  },
+
+  "apiIntegration": {
+    "baseURL": "{{API_BASE_URL}}",
+    "timeout": 30000,
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${token}"
+    },
+    "interceptors": {
+      "request": [
+        "addAuthToken",
+        "addTimestamp"
+      ],
+      "response": [
+        "handleSuccess",
+        "handleError",
+        "handleUnauthorized"
+      ]
+    },
+    "errorHandling": {
+      "401": "跳转到登录页",
+      "403": "显示无权限提示",
+      "404": "显示资源不存在",
+      "500": "显示服务器错误"
+    }
+  },
+
+  "validation": {
+    "rules": {
+      "required": {
+        "message": "此字段为必填项"
+      },
+      "email": {
+        "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+        "message": "请输入有效的邮箱地址"
+      },
+      "phone": {
+        "pattern": "^1[3-9]\\d{9}$",
+        "message": "请输入有效的手机号码"
+      },
+      "url": {
+        "pattern": "^https?://[^\\s]+$",
+        "message": "请输入有效的URL"
+      },
+      "password": {
+        "minLength": 8,
+        "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[a-zA-Z\\d@$!%*?&]{8,}$",
+        "message": "密码至少8位，包含大小写字母和数字"
+      }
+    }
+  },
+
+  "accessibility": {
+    "ariaLabels": true,
+    "keyboardNavigation": true,
+    "focusVisible": true,
+    "colorContrast": "WCAG AA"
+  },
+
+  "performance": {
+    "lazyLoading": {
+      "enabled": true,
+      "routes": true,
+      "images": true
+    },
+    "caching": {
+      "apiCache": true,
+      "staticAssets": true
+    },
+    "bundleOptimization": {
+      "codeSplitting": true,
+      "treeShaking": true,
+      "minification": true
+    }
+  },
+
+  "i18n": {
+    "enabled": {{I18N_ENABLED}},
+    "defaultLocale": "zh-CN",
+    "supportedLocales": ["zh-CN", "en-US"],
+    "fallbackLocale": "zh-CN"
+  }
+}
+
+/*
+==========================================
+模板使用说明
+==========================================
+
+本模板包含以下占位符，需要替换为实际值：
+
+项目信息:
+  {{PROJECT_ID}}            - 项目ID
+  {{PROJECT_NAME}}          - 项目名称
+  {{FRAMEWORK}}             - 前端框架（React/Vue等）
+  {{UI_LIBRARY}}            - UI组件库（Ant Design/Material-UI等）
+  {{STATE_MANAGEMENT}}      - 状态管理工具（Redux/Zustand/Pinia等）
+  {{BUILD_TOOL}}            - 构建工具（Vite/Webpack等）
+
+主题配置:
+  {{PRIMARY_COLOR}}         - 主色调（如：#1890ff）
+  {{SECONDARY_COLOR}}       - 辅助色（如：#52c41a）
+
+布局配置:
+  {{LAYOUT_TYPE}}           - 布局类型（side/top/mix）
+  {{LAYOUT_DESCRIPTION}}    - 布局描述
+  {{NAV_LABEL}}             - 导航标签
+  {{NAV_PATH}}              - 导航路径
+  {{NAV_ICON}}              - 导航图标
+  {{MENU_LABEL}}            - 菜单标签
+  {{MENU_PATH}}             - 菜单路径
+  {{MENU_ICON}}             - 菜单图标
+  {{FOOTER_TEXT}}           - 页脚文本
+
+路由配置:
+  {{resource_path}}         - 资源路径（如：volunteers）
+  {{ResourceListPage}}      - 列表页组件名
+  {{ResourceCreatePage}}    - 创建页组件名
+  {{ResourceDetailPage}}    - 详情页组件名
+  {{ResourceEditPage}}      - 编辑页组件名
+  {{PAGE_TITLE}}            - 页面标题
+  {{PERMISSION}}            - 所需权限
+
+页面配置:
+  {{RESOURCE_NAME}}         - 资源中文名（如：志愿者）
+  {{ResourceName}}          - 资源英文名（PascalCase）
+  {{PAGE_DESCRIPTION}}      - 页面描述
+  {{FORM_TITLE}}            - 表单标题
+
+字段配置:
+  {{field_key}}             - 字段键
+  {{field_name}}            - 字段名
+  {{FIELD_LABEL}}           - 字段标签
+  {{FIELD_DESCRIPTION}}     - 字段描述
+  {{COLUMN_TITLE}}          - 列标题
+  {{WIDTH}}                 - 列宽度
+  {{RENDER_TYPE}}           - 渲染类型
+
+表单字段:
+  {{email_field}}           - 邮箱字段
+  {{select_field}}          - 选择字段
+  {{date_field}}            - 日期字段
+  {{textarea_field}}        - 文本域字段
+  {{switch_field}}          - 开关字段
+
+选项配置:
+  {{OPTION_LABEL}}          - 选项标签
+  {{OPTION_VALUE}}          - 选项值
+
+筛选配置:
+  {{filter_field}}          - 筛选字段
+  {{FILTER_LABEL}}          - 筛选标签
+
+状态管理:
+  {{resource}}              - 资源名（小写）
+
+API配置:
+  {{API_BASE_URL}}          - API基础URL
+
+国际化:
+  {{I18N_ENABLED}}          - 是否启用国际化（true/false）
+
+==========================================
+*/

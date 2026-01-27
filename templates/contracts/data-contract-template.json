@@ -1,0 +1,526 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "{{PROJECT_NAME}} 数据契约",
+  "version": "1.0.0",
+  "description": "本数据契约由Architecture Agent设计，Master Agent生成。Data Agent必须严格遵守此契约生成数据库表结构。",
+
+  "metadata": {
+    "projectId": "{{PROJECT_ID}}",
+    "projectName": "{{PROJECT_NAME}}",
+    "database": "{{DATABASE_TYPE}}",
+    "version": "{{DATABASE_VERSION}}",
+    "charset": "utf8mb4",
+    "collation": "utf8mb4_unicode_ci",
+    "engine": "InnoDB"
+  },
+
+  "entities": {
+    "{{EntityName}}": {
+      "tableName": "{{table_name}}",
+      "description": "{{ENTITY_DESCRIPTION}}",
+      "comment": "{{TABLE_COMMENT}}",
+
+      "fields": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "主键ID（UUID格式: {{prefix}}_xxx）",
+          "constraints": {
+            "primaryKey": true,
+            "notNull": true,
+            "unique": true
+          },
+          "databaseType": "VARCHAR(64)",
+          "comment": "主键ID"
+        },
+
+        "{{requiredField}}": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "description": "{{FIELD_DESCRIPTION}}",
+          "constraints": {
+            "notNull": true
+          },
+          "databaseType": "VARCHAR(50)",
+          "comment": "{{FIELD_COMMENT}}",
+          "example": "{{EXAMPLE_VALUE}}"
+        },
+
+        "{{uniqueField}}": {
+          "type": "string",
+          "format": "email",
+          "description": "{{FIELD_DESCRIPTION}}（唯一）",
+          "constraints": {
+            "notNull": true,
+            "unique": true
+          },
+          "databaseType": "VARCHAR(100)",
+          "comment": "{{FIELD_COMMENT}}",
+          "example": "user@example.com"
+        },
+
+        "{{optionalField}}": {
+          "type": "string",
+          "pattern": "{{REGEX_PATTERN}}",
+          "description": "{{FIELD_DESCRIPTION}}（可选）",
+          "constraints": {
+            "nullable": true
+          },
+          "databaseType": "VARCHAR({{LENGTH}})",
+          "comment": "{{FIELD_COMMENT}}",
+          "example": "{{EXAMPLE_VALUE}}"
+        },
+
+        "{{arrayField}}": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "description": "{{FIELD_DESCRIPTION}}（JSON数组）",
+          "constraints": {
+            "notNull": true
+          },
+          "databaseType": "JSON",
+          "comment": "{{FIELD_COMMENT}}",
+          "example": ["item1", "item2", "item3"]
+        },
+
+        "{{textField}}": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "{{FIELD_DESCRIPTION}}（长文本）",
+          "constraints": {
+            "nullable": true
+          },
+          "databaseType": "TEXT",
+          "comment": "{{FIELD_COMMENT}}",
+          "example": "{{EXAMPLE_TEXT}}"
+        },
+
+        "{{integerField}}": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999,
+          "description": "{{FIELD_DESCRIPTION}}",
+          "constraints": {
+            "notNull": true,
+            "default": 0
+          },
+          "databaseType": "INT",
+          "comment": "{{FIELD_COMMENT}}",
+          "example": 100
+        },
+
+        "{{decimalField}}": {
+          "type": "number",
+          "format": "decimal",
+          "minimum": 0,
+          "description": "{{FIELD_DESCRIPTION}}（保留2位小数）",
+          "constraints": {
+            "nullable": true
+          },
+          "databaseType": "DECIMAL(10,2)",
+          "comment": "{{FIELD_COMMENT}}",
+          "example": 99.99
+        },
+
+        "{{booleanField}}": {
+          "type": "boolean",
+          "description": "{{FIELD_DESCRIPTION}}",
+          "constraints": {
+            "notNull": true,
+            "default": false
+          },
+          "databaseType": "TINYINT(1)",
+          "comment": "{{FIELD_COMMENT}}",
+          "example": true
+        },
+
+        "{{enumField}}": {
+          "type": "string",
+          "enum": ["{{STATUS_1}}", "{{STATUS_2}}", "{{STATUS_3}}"],
+          "description": "{{FIELD_DESCRIPTION}}（枚举）",
+          "constraints": {
+            "notNull": true,
+            "default": "{{STATUS_1}}"
+          },
+          "databaseType": "ENUM('{{STATUS_1}}', '{{STATUS_2}}', '{{STATUS_3}}')",
+          "comment": "{{FIELD_COMMENT}}",
+          "example": "{{STATUS_1}}"
+        },
+
+        "{{dateField}}": {
+          "type": "string",
+          "format": "date",
+          "description": "{{FIELD_DESCRIPTION}}（日期）",
+          "constraints": {
+            "notNull": true
+          },
+          "databaseType": "DATE",
+          "comment": "{{FIELD_COMMENT}}",
+          "example": "2025-01-26"
+        },
+
+        "{{datetimeField}}": {
+          "type": "string",
+          "format": "date-time",
+          "description": "{{FIELD_DESCRIPTION}}（日期时间）",
+          "constraints": {
+            "notNull": true
+          },
+          "databaseType": "DATETIME",
+          "comment": "{{FIELD_COMMENT}}",
+          "example": "2025-01-26T10:00:00Z"
+        },
+
+        "{{foreignKeyField}}": {
+          "type": "string",
+          "description": "{{FIELD_DESCRIPTION}}（外键）",
+          "constraints": {
+            "notNull": true,
+            "foreignKey": {
+              "table": "{{REFERENCE_TABLE}}",
+              "column": "id",
+              "onDelete": "CASCADE",
+              "onUpdate": "CASCADE"
+            }
+          },
+          "databaseType": "VARCHAR(64)",
+          "comment": "{{FIELD_COMMENT}}（外键 -> {{REFERENCE_TABLE}}.id）",
+          "example": "{{reference}}_abc123"
+        },
+
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "创建时间",
+          "constraints": {
+            "notNull": true,
+            "default": "CURRENT_TIMESTAMP"
+          },
+          "databaseType": "DATETIME",
+          "comment": "创建时间",
+          "example": "2025-01-26T10:00:00Z"
+        },
+
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "更新时间",
+          "constraints": {
+            "notNull": true,
+            "default": "CURRENT_TIMESTAMP",
+            "onUpdate": "CURRENT_TIMESTAMP"
+          },
+          "databaseType": "DATETIME",
+          "comment": "更新时间",
+          "example": "2025-01-26T10:00:00Z"
+        }
+      },
+
+      "indexes": [
+        {
+          "name": "idx_{{field_name}}",
+          "columns": ["{{field_name}}"],
+          "unique": false,
+          "type": "BTREE",
+          "comment": "{{INDEX_COMMENT}}"
+        },
+        {
+          "name": "idx_{{field1}}_{{field2}}",
+          "columns": ["{{field1}}", "{{field2}}"],
+          "unique": false,
+          "type": "BTREE",
+          "comment": "复合索引：{{INDEX_COMMENT}}"
+        },
+        {
+          "name": "uk_{{unique_field}}",
+          "columns": ["{{unique_field}}"],
+          "unique": true,
+          "type": "BTREE",
+          "comment": "唯一索引：{{INDEX_COMMENT}}"
+        }
+      ],
+
+      "constraints": [
+        {
+          "name": "chk_{{constraint_name}}",
+          "type": "CHECK",
+          "expression": "{{FIELD_NAME}} >= 0",
+          "comment": "检查约束：{{CONSTRAINT_COMMENT}}"
+        },
+        {
+          "name": "chk_date_range",
+          "type": "CHECK",
+          "expression": "{{end_date}} >= {{start_date}}",
+          "comment": "检查约束：结束日期必须大于等于开始日期"
+        }
+      ],
+
+      "triggers": [
+        {
+          "name": "trg_{{trigger_name}}",
+          "timing": "BEFORE",
+          "event": "INSERT",
+          "description": "{{TRIGGER_DESCRIPTION}}",
+          "logic": "{{TRIGGER_LOGIC}}"
+        }
+      ]
+    }
+  },
+
+  "relationships": [
+    {
+      "name": "{{Relationship_Name}}",
+      "type": "one-to-many",
+      "from": {
+        "entity": "{{ParentEntity}}",
+        "table": "{{parent_table}}",
+        "column": "id"
+      },
+      "to": {
+        "entity": "{{ChildEntity}}",
+        "table": "{{child_table}}",
+        "column": "{{parent_id}}"
+      },
+      "description": "{{RELATIONSHIP_DESCRIPTION}}",
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    {
+      "name": "{{Relationship_Name}}",
+      "type": "many-to-many",
+      "from": {
+        "entity": "{{Entity1}}",
+        "table": "{{table1}}",
+        "column": "id"
+      },
+      "to": {
+        "entity": "{{Entity2}}",
+        "table": "{{table2}}",
+        "column": "id"
+      },
+      "through": {
+        "table": "{{junction_table}}",
+        "fromColumn": "{{entity1_id}}",
+        "toColumn": "{{entity2_id}}"
+      },
+      "description": "{{RELATIONSHIP_DESCRIPTION}}"
+    },
+    {
+      "name": "{{Relationship_Name}}",
+      "type": "one-to-one",
+      "from": {
+        "entity": "{{Entity1}}",
+        "table": "{{table1}}",
+        "column": "id"
+      },
+      "to": {
+        "entity": "{{Entity2}}",
+        "table": "{{table2}}",
+        "column": "{{entity1_id}}"
+      },
+      "description": "{{RELATIONSHIP_DESCRIPTION}}",
+      "onDelete": "CASCADE"
+    }
+  ],
+
+  "views": [
+    {
+      "name": "v_{{view_name}}",
+      "description": "{{VIEW_DESCRIPTION}}",
+      "query": "{{SQL_QUERY}}",
+      "comment": "{{VIEW_COMMENT}}"
+    }
+  ],
+
+  "procedures": [
+    {
+      "name": "sp_{{procedure_name}}",
+      "description": "{{PROCEDURE_DESCRIPTION}}",
+      "parameters": [
+        {
+          "name": "p_{{param_name}}",
+          "type": "{{PARAM_TYPE}}",
+          "direction": "IN",
+          "description": "{{PARAM_DESCRIPTION}}"
+        },
+        {
+          "name": "p_{{output_param}}",
+          "type": "{{PARAM_TYPE}}",
+          "direction": "OUT",
+          "description": "{{PARAM_DESCRIPTION}}"
+        }
+      ],
+      "logic": "{{PROCEDURE_LOGIC}}"
+    }
+  ],
+
+  "initialData": [
+    {
+      "table": "{{table_name}}",
+      "description": "{{DATA_DESCRIPTION}}",
+      "data": [
+        {
+          "id": "{{entity}}_default_001",
+          "{{field1}}": "{{value1}}",
+          "{{field2}}": "{{value2}}",
+          "createdAt": "2025-01-26T10:00:00Z",
+          "updatedAt": "2025-01-26T10:00:00Z"
+        }
+      ]
+    }
+  ],
+
+  "migrations": {
+    "strategy": "Flyway",
+    "versionFormat": "V{version}__{description}.sql",
+    "baselineVersion": "1",
+    "locations": ["classpath:db/migration"],
+    "validateOnMigrate": true
+  },
+
+  "performance": {
+    "partitioning": {
+      "enabled": false,
+      "strategy": "RANGE",
+      "column": "{{partition_column}}",
+      "partitions": [
+        {
+          "name": "p_{{partition_name}}",
+          "condition": "{{PARTITION_CONDITION}}"
+        }
+      ]
+    },
+    "archiving": {
+      "enabled": false,
+      "strategy": "{{ARCHIVE_STRATEGY}}",
+      "retentionPeriod": "{{RETENTION_PERIOD}}",
+      "archiveTable": "{{archive_table_name}}"
+    }
+  },
+
+  "documentation": {
+    "erDiagram": "docs/er-diagram.png",
+    "databaseDesignDoc": "docs/database-design.md",
+    "migrationGuide": "docs/migration-guide.md"
+  }
+}
+
+/*
+==========================================
+模板使用说明
+==========================================
+
+本模板包含以下占位符，需要替换为实际值：
+
+项目信息:
+  {{PROJECT_ID}}            - 项目ID
+  {{PROJECT_NAME}}          - 项目名称
+  {{DATABASE_TYPE}}         - 数据库类型（MySQL/PostgreSQL等）
+  {{DATABASE_VERSION}}      - 数据库版本
+
+实体信息:
+  {{EntityName}}            - 实体名（PascalCase，如：Volunteer）
+  {{table_name}}            - 表名（snake_case，如：volunteers）
+  {{ENTITY_DESCRIPTION}}    - 实体描述
+  {{TABLE_COMMENT}}         - 表注释
+  {{prefix}}                - ID前缀（如：vol）
+
+字段信息:
+  {{requiredField}}         - 必填字段
+  {{uniqueField}}           - 唯一字段
+  {{optionalField}}         - 可选字段
+  {{arrayField}}            - 数组字段
+  {{textField}}             - 文本字段
+  {{integerField}}          - 整数字段
+  {{decimalField}}          - 小数字段
+  {{booleanField}}          - 布尔字段
+  {{enumField}}             - 枚举字段
+  {{dateField}}             - 日期字段
+  {{datetimeField}}         - 日期时间字段
+  {{foreignKeyField}}       - 外键字段
+  {{field_name}}            - 字段名
+  {{field1}}, {{field2}}    - 字段名1、2
+
+字段属性:
+  {{FIELD_DESCRIPTION}}     - 字段描述
+  {{FIELD_COMMENT}}         - 字段注释
+  {{FIELD_NAME}}            - 字段名（大写）
+  {{LENGTH}}                - 字段长度
+  {{REGEX_PATTERN}}         - 正则表达式
+  {{EXAMPLE_VALUE}}         - 示例值
+  {{EXAMPLE_TEXT}}          - 示例文本
+
+枚举值:
+  {{STATUS_1}}              - 状态1
+  {{STATUS_2}}              - 状态2
+  {{STATUS_3}}              - 状态3
+
+外键:
+  {{REFERENCE_TABLE}}       - 引用表名
+  {{reference}}             - 引用表前缀
+
+索引:
+  {{INDEX_COMMENT}}         - 索引注释
+  {{unique_field}}          - 唯一字段
+
+约束:
+  {{constraint_name}}       - 约束名
+  {{CONSTRAINT_COMMENT}}    - 约束注释
+  {{start_date}}            - 开始日期字段
+  {{end_date}}              - 结束日期字段
+
+触发器:
+  {{trigger_name}}          - 触发器名
+  {{TRIGGER_DESCRIPTION}}   - 触发器描述
+  {{TRIGGER_LOGIC}}         - 触发器逻辑
+
+关系:
+  {{Relationship_Name}}     - 关系名
+  {{ParentEntity}}          - 父实体
+  {{ChildEntity}}           - 子实体
+  {{Entity1}}, {{Entity2}}  - 实体1、2
+  {{parent_table}}          - 父表名
+  {{child_table}}           - 子表名
+  {{table1}}, {{table2}}    - 表名1、2
+  {{parent_id}}             - 父ID字段
+  {{entity1_id}}            - 实体1 ID字段
+  {{entity2_id}}            - 实体2 ID字段
+  {{junction_table}}        - 中间表名
+  {{RELATIONSHIP_DESCRIPTION}} - 关系描述
+
+视图:
+  {{view_name}}             - 视图名
+  {{VIEW_DESCRIPTION}}      - 视图描述
+  {{VIEW_COMMENT}}          - 视图注释
+  {{SQL_QUERY}}             - SQL查询
+
+存储过程:
+  {{procedure_name}}        - 存储过程名
+  {{PROCEDURE_DESCRIPTION}} - 存储过程描述
+  {{PROCEDURE_LOGIC}}       - 存储过程逻辑
+  {{param_name}}            - 参数名
+  {{output_param}}          - 输出参数名
+  {{PARAM_TYPE}}            - 参数类型
+  {{PARAM_DESCRIPTION}}     - 参数描述
+
+初始数据:
+  {{DATA_DESCRIPTION}}      - 数据描述
+  {{entity}}                - 实体前缀
+  {{value1}}, {{value2}}    - 值1、2
+
+分区:
+  {{partition_column}}      - 分区字段
+  {{partition_name}}        - 分区名
+  {{PARTITION_CONDITION}}   - 分区条件
+
+归档:
+  {{ARCHIVE_STRATEGY}}      - 归档策略
+  {{RETENTION_PERIOD}}      - 保留期限
+  {{archive_table_name}}    - 归档表名
+
+==========================================
+*/

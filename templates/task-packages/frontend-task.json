@@ -1,0 +1,354 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "taskType": "frontend-development",
+  "version": "1.0.0",
+  "description": "前端开发任务包，由Master Agent生成，交给Frontend Agent执行",
+
+  "metadata": {
+    "taskId": "{{TASK_ID}}",
+    "projectId": "{{PROJECT_ID}}",
+    "projectName": "{{PROJECT_NAME}}",
+    "createdBy": "master-agent",
+    "assignedTo": "frontend-agent",
+    "createdAt": "{{TIMESTAMP}}",
+    "priority": "{{PRIORITY}}",
+    "estimatedHours": {{ESTIMATED_HOURS}}
+  },
+
+  "input": {
+    "contracts": {
+      "apiContractPath": "{{API_CONTRACT_PATH}}",
+      "dataContractPath": "{{DATA_CONTRACT_PATH}}",
+      "uiSpecPath": "{{UI_SPEC_PATH}}"
+    },
+
+    "requirements": {
+      "prdPath": "{{PRD_PATH}}",
+      "userStoriesPath": "{{USER_STORIES_PATH}}"
+    },
+
+    "architecture": {
+      "techStackPath": "{{TECH_STACK_PATH}}",
+      "systemArchitecturePath": "{{SYSTEM_ARCHITECTURE_PATH}}"
+    },
+
+    "projectStructure": {
+      "outputDirectory": "{{OUTPUT_DIRECTORY}}",
+      "sourceDirectory": "{{SOURCE_DIRECTORY}}",
+      "publicDirectory": "{{PUBLIC_DIRECTORY}}"
+    }
+  },
+
+  "techStack": {
+    "framework": "{{FRAMEWORK}}",
+    "uiLibrary": "{{UI_LIBRARY}}",
+    "stateManagement": "{{STATE_MANAGEMENT}}",
+    "buildTool": "{{BUILD_TOOL}}",
+    "packageManager": "{{PACKAGE_MANAGER}}",
+    "typescript": {{USE_TYPESCRIPT}},
+    "cssFramework": "{{CSS_FRAMEWORK}}"
+  },
+
+  "expectedOutput": {
+    "projectSetup": {
+      "description": "项目初始化和配置",
+      "files": [
+        "package.json",
+        "tsconfig.json",
+        "vite.config.ts",
+        ".eslintrc.js",
+        ".prettierrc",
+        "README.md"
+      ]
+    },
+
+    "sourceCode": {
+      "description": "前端源代码",
+      "structure": {
+        "components": {
+          "description": "React组件",
+          "path": "src/components/",
+          "files": [
+            "{{ComponentName}}/index.tsx",
+            "{{ComponentName}}/{{ComponentName}}.tsx",
+            "{{ComponentName}}/{{ComponentName}}.module.css",
+            "{{ComponentName}}/types.ts"
+          ]
+        },
+        "pages": {
+          "description": "页面组件",
+          "path": "src/pages/",
+          "files": [
+            "{{PageName}}/index.tsx",
+            "{{PageName}}/{{PageName}}.tsx"
+          ]
+        },
+        "services": {
+          "description": "API服务层",
+          "path": "src/services/",
+          "files": [
+            "api.ts",
+            "{{resourceName}}Service.ts",
+            "types.ts"
+          ]
+        },
+        "store": {
+          "description": "状态管理",
+          "path": "src/store/",
+          "files": [
+            "index.ts",
+            "{{resourceName}}Store.ts"
+          ]
+        },
+        "hooks": {
+          "description": "自定义Hooks",
+          "path": "src/hooks/",
+          "files": [
+            "use{{HookName}}.ts"
+          ]
+        },
+        "utils": {
+          "description": "工具函数",
+          "path": "src/utils/",
+          "files": [
+            "request.ts",
+            "auth.ts",
+            "validation.ts",
+            "format.ts"
+          ]
+        },
+        "types": {
+          "description": "TypeScript类型定义",
+          "path": "src/types/",
+          "files": [
+            "api.ts",
+            "{{resourceName}}.ts"
+          ]
+        },
+        "routes": {
+          "description": "路由配置",
+          "path": "src/routes/",
+          "files": [
+            "index.tsx",
+            "PrivateRoute.tsx"
+          ]
+        }
+      }
+    },
+
+    "tests": {
+      "description": "测试文件",
+      "structure": {
+        "unit": "src/**/__tests__/*.test.tsx",
+        "integration": "tests/integration/*.test.tsx",
+        "e2e": "tests/e2e/*.spec.ts"
+      }
+    },
+
+    "documentation": {
+      "description": "前端文档",
+      "files": [
+        "docs/FRONTEND_SETUP.md",
+        "docs/COMPONENT_GUIDE.md",
+        "docs/STATE_MANAGEMENT.md",
+        "docs/API_INTEGRATION.md"
+      ]
+    }
+  },
+
+  "requirements": {
+    "contractCompliance": {
+      "description": "必须100%遵守API契约",
+      "checks": [
+        "所有API调用必须与契约中的endpoint定义一致",
+        "请求和响应的数据结构必须与契约中的schema一致",
+        "TypeScript类型定义必须从契约生成",
+        "错误处理必须覆盖契约中定义的所有错误码"
+      ]
+    },
+
+    "uiCompliance": {
+      "description": "必须遵守UI规范",
+      "checks": [
+        "使用规范中指定的UI组件库",
+        "遵循规范中的主题配置",
+        "页面布局符合规范要求",
+        "响应式设计符合断点定义"
+      ]
+    },
+
+    "codeQuality": {
+      "description": "代码质量要求",
+      "standards": [
+        "遵循ESLint规则",
+        "使用Prettier格式化代码",
+        "组件必须有PropTypes或TypeScript类型",
+        "关键函数必须有JSDoc注释",
+        "复杂逻辑必须有单元测试"
+      ]
+    },
+
+    "performance": {
+      "description": "性能要求",
+      "targets": [
+        "首屏加载时间 < 3秒",
+        "路由懒加载",
+        "图片懒加载",
+        "代码分割",
+        "Tree Shaking"
+      ]
+    },
+
+    "accessibility": {
+      "description": "无障碍访问要求",
+      "standards": [
+        "使用语义化HTML",
+        "添加ARIA标签",
+        "支持键盘导航",
+        "颜色对比度符合WCAG AA标准"
+      ]
+    }
+  },
+
+  "guidelines": {
+    "mustFollow": [
+      "遵循《协同开发协议》中的前端开发规范",
+      "100%遵守API契约，不得偏离",
+      "100%遵守UI规范，不得自行修改",
+      "使用TypeScript编写类型安全的代码",
+      "组件设计遵循单一职责原则",
+      "状态管理遵循最佳实践",
+      "API调用统一通过service层",
+      "错误处理完整统一"
+    ],
+    "shouldConsider": [
+      "组件复用性",
+      "代码可维护性",
+      "性能优化",
+      "用户体验",
+      "浏览器兼容性",
+      "移动端适配"
+    ],
+    "bestPractices": [
+      "使用函数组件和Hooks",
+      "避免不必要的re-render",
+      "合理使用useMemo和useCallback",
+      "统一的错误边界处理",
+      "统一的loading状态处理",
+      "统一的表单验证"
+    ]
+  },
+
+  "validation": {
+    "requiredFiles": [
+      "package.json",
+      "tsconfig.json",
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/routes/index.tsx",
+      "src/services/api.ts"
+    ],
+    "qualityChecks": [
+      {
+        "check": "TypeScript编译无错误",
+        "command": "npm run type-check",
+        "severity": "error"
+      },
+      {
+        "check": "ESLint检查通过",
+        "command": "npm run lint",
+        "severity": "error"
+      },
+      {
+        "check": "单元测试通过",
+        "command": "npm run test",
+        "severity": "error"
+      },
+      {
+        "check": "构建成功",
+        "command": "npm run build",
+        "severity": "error"
+      },
+      {
+        "check": "Bundle大小合理",
+        "threshold": "500KB",
+        "severity": "warning"
+      }
+    ]
+  },
+
+  "contextSharing": {
+    "sharedWith": [
+      "backend-agent",
+      "testing-agent",
+      "deployment-agent"
+    ],
+    "sharedArtifacts": [
+      "package.json",
+      "src/types/",
+      "src/services/",
+      "docs/FRONTEND_SETUP.md"
+    ]
+  }
+}
+
+/*
+==========================================
+模板使用说明
+==========================================
+
+本模板由Master Agent填充后生成具体的前端开发任务包。
+
+占位符说明:
+
+任务元数据:
+  {{TASK_ID}}               - 任务唯一标识
+  {{PROJECT_ID}}            - 项目ID
+  {{PROJECT_NAME}}          - 项目名称
+  {{TIMESTAMP}}             - 任务创建时间戳
+  {{PRIORITY}}              - 任务优先级
+  {{ESTIMATED_HOURS}}       - 预估工时
+
+输入文件路径:
+  {{API_CONTRACT_PATH}}     - API契约路径
+  {{DATA_CONTRACT_PATH}}    - 数据契约路径
+  {{UI_SPEC_PATH}}          - UI规范路径
+  {{PRD_PATH}}              - PRD文档路径
+  {{USER_STORIES_PATH}}     - 用户故事路径
+  {{TECH_STACK_PATH}}       - 技术栈路径
+  {{SYSTEM_ARCHITECTURE_PATH}} - 系统架构路径
+
+项目结构:
+  {{OUTPUT_DIRECTORY}}      - 输出目录
+  {{SOURCE_DIRECTORY}}      - 源代码目录
+  {{PUBLIC_DIRECTORY}}      - 公共资源目录
+
+技术栈:
+  {{FRAMEWORK}}             - 前端框架（React/Vue等）
+  {{UI_LIBRARY}}            - UI组件库（Ant Design等）
+  {{STATE_MANAGEMENT}}      - 状态管理（Redux/Zustand等）
+  {{BUILD_TOOL}}            - 构建工具（Vite/Webpack等）
+  {{PACKAGE_MANAGER}}       - 包管理器（npm/yarn/pnpm）
+  {{USE_TYPESCRIPT}}        - 是否使用TypeScript（true/false）
+  {{CSS_FRAMEWORK}}         - CSS框架（Tailwind/Styled-components等）
+
+代码结构:
+  {{ComponentName}}         - 组件名称（PascalCase）
+  {{PageName}}              - 页面名称（PascalCase）
+  {{resourceName}}          - 资源名称（camelCase）
+  {{HookName}}              - Hook名称（PascalCase）
+
+==========================================
+使用流程:
+
+1. Master Agent生成API契约、数据契约和UI规范
+2. 人类审核并批准契约
+3. Master Agent填充本模板的所有占位符
+4. Master Agent将任务包发送给Frontend Agent
+5. Frontend Agent读取契约和规范
+6. Frontend Agent生成前端代码
+7. Frontend Agent执行质量检查
+8. 代码自动与后端对齐（因为遵守同一份契约）
+
+==========================================
+*/

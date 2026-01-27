@@ -1,0 +1,218 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "resultType": "data-development-result",
+  "version": "1.0.0",
+  "description": "数据库设计任务结果，由Data Agent生成，提交给Master Agent",
+
+  "metadata": {
+    "taskId": "string",
+    "projectId": "string",
+    "projectName": "string",
+    "agentRole": "data-agent",
+    "completedBy": "data-agent",
+    "completedAt": "ISO 8601 timestamp",
+    "duration": "number (seconds)"
+  },
+
+  "status": {
+    "overall": "completed|failed|partial",
+    "message": "string"
+  },
+
+  "outputs": {
+    "migrations": {
+      "description": "数据库迁移脚本",
+      "baselineFile": "V1__baseline.sql",
+      "incrementalFiles": ["string"],
+      "totalMigrations": "number",
+      "allFilesCreated": "boolean"
+    },
+
+    "ddl": {
+      "description": "DDL脚本",
+      "files": {
+        "createTables": "create_tables.sql",
+        "createIndexes": "create_indexes.sql",
+        "createConstraints": "create_constraints.sql",
+        "createTriggers": "create_triggers.sql",
+        "createViews": "create_views.sql",
+        "createProcedures": "create_procedures.sql"
+      },
+      "statistics": {
+        "totalTables": "number",
+        "totalIndexes": "number",
+        "totalConstraints": "number",
+        "totalTriggers": "number",
+        "totalViews": "number",
+        "totalProcedures": "number"
+      }
+    },
+
+    "seeds": {
+      "description": "初始数据脚本",
+      "files": ["string"],
+      "totalRecords": "number"
+    },
+
+    "documentation": {
+      "description": "数据库文档",
+      "files": [
+        "docs/DATABASE_DESIGN.md",
+        "docs/ER_DIAGRAM.md",
+        "docs/MIGRATION_GUIDE.md"
+      ],
+      "erDiagramFormat": "mermaid"
+    },
+
+    "configuration": {
+      "description": "数据库配置",
+      "files": [
+        "flyway.conf",
+        "database.properties"
+      ]
+    }
+  },
+
+  "qualityReport": {
+    "contractCompliance": {
+      "passed": "boolean",
+      "description": "是否100%遵守数据契约",
+      "checks": {
+        "tableNamesMatch": "boolean",
+        "fieldsMatch": "boolean",
+        "fieldTypesMatch": "boolean",
+        "constraintsMatch": "boolean",
+        "indexesMatch": "boolean",
+        "relationshipsMatch": "boolean"
+      },
+      "violations": ["string"]
+    },
+
+    "namingConventions": {
+      "passed": "boolean",
+      "checks": {
+        "tableNamesSnakeCase": "boolean",
+        "fieldNamesSnakeCase": "boolean",
+        "primaryKeyNaming": "boolean",
+        "foreignKeyNaming": "boolean",
+        "indexNaming": "boolean"
+      },
+      "violations": ["string"]
+    },
+
+    "dataIntegrity": {
+      "passed": "boolean",
+      "checks": {
+        "allTablesHavePrimaryKey": "boolean",
+        "allForeignKeysHaveIndexes": "boolean",
+        "allFieldsHaveComments": "boolean",
+        "allTablesHaveComments": "boolean",
+        "allTablesHaveTimestamps": "boolean"
+      },
+      "violations": ["string"]
+    },
+
+    "sqlValidation": {
+      "passed": "boolean",
+      "syntaxErrors": "number",
+      "warnings": "number",
+      "flywayMigrationTest": {
+        "passed": "boolean",
+        "message": "string"
+      }
+    },
+
+    "indexing": {
+      "passed": "boolean",
+      "primaryKeyIndexes": "number",
+      "foreignKeyIndexes": "number",
+      "additionalIndexes": "number",
+      "missingIndexes": ["string"]
+    },
+
+    "performance": {
+      "passed": "boolean",
+      "checks": {
+        "appropriateIndexes": "boolean",
+        "noSelectStar": "boolean",
+        "partitioningConsidered": "boolean",
+        "archivingStrategyDefined": "boolean"
+      }
+    }
+  },
+
+  "execution": {
+    "startTime": "ISO 8601 timestamp",
+    "endTime": "ISO 8601 timestamp",
+    "duration": "number (seconds)"
+  },
+
+  "errors": [
+    {
+      "code": "string",
+      "message": "string",
+      "severity": "error|warning|info",
+      "file": "string",
+      "line": "number",
+      "timestamp": "ISO 8601 timestamp"
+    }
+  ]
+}
+
+/*
+==========================================
+模板使用说明
+==========================================
+
+本模板由Data Agent填充后生成具体的数据库设计结果。
+
+关键字段:
+
+qualityReport.contractCompliance:
+  - 最重要的检查！
+  - 必须100%遵守数据契约
+  - tableNamesMatch: 表名是否与契约tableName一致
+  - fieldsMatch: 字段是否与契约fields一致
+  - fieldTypesMatch: 字段类型是否与契约databaseType一致
+  - constraintsMatch: 约束是否与契约constraints一致
+  - indexesMatch: 索引是否与契约indexes一致
+  - relationshipsMatch: 关系是否与契约relationships一致
+
+qualityReport.namingConventions:
+  - 命名规范检查
+  - 表名和字段名使用snake_case
+  - 主键统一命名为id
+  - 外键命名为{table}_id
+  - 索引命名规范
+
+qualityReport.dataIntegrity:
+  - 数据完整性检查
+  - 所有表都有主键
+  - 所有外键都有索引
+  - 所有字段都有注释
+  - 所有表都有注释
+  - 所有表都有created_at和updated_at
+
+qualityReport.sqlValidation:
+  - SQL语法验证
+  - Flyway迁移测试
+
+qualityReport.indexing:
+  - 索引策略检查
+  - 是否有缺失的索引
+
+==========================================
+使用流程:
+
+1. Data Agent接收任务包（包含数据契约路径）
+2. Data Agent读取数据契约
+3. Data Agent生成DDL脚本和迁移脚本
+4. Data Agent生成ER图和文档
+5. Data Agent执行质量检查
+6. Data Agent填充本模板
+7. Data Agent提交结果给Master Agent
+8. Master Agent验证契约遵守情况
+9. 如果契约遵守检查通过，数据库结构自动与后端Entity对齐！
+
+==========================================
+*/

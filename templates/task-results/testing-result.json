@@ -1,0 +1,360 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "resultType": "testing-result",
+  "version": "1.0.0",
+  "description": "测试任务结果，由Testing Agent生成，提交给Master Agent",
+
+  "metadata": {
+    "taskId": "string",
+    "projectId": "string",
+    "projectName": "string",
+    "agentRole": "testing-agent",
+    "completedBy": "testing-agent",
+    "completedAt": "ISO 8601 timestamp",
+    "duration": "number (seconds)"
+  },
+
+  "status": {
+    "overall": "completed|failed|partial",
+    "message": "string",
+    "canProceedToDeployment": "boolean"
+  },
+
+  "outputs": {
+    "unitTests": {
+      "frontend": {
+        "total": "number",
+        "passed": "number",
+        "failed": "number",
+        "skipped": "number",
+        "coverage": "number (percentage)"
+      },
+      "backend": {
+        "total": "number",
+        "passed": "number",
+        "failed": "number",
+        "skipped": "number",
+        "coverage": "number (percentage)"
+      }
+    },
+
+    "integrationTests": {
+      "frontend": {
+        "total": "number",
+        "passed": "number",
+        "failed": "number",
+        "skipped": "number"
+      },
+      "backend": {
+        "total": "number",
+        "passed": "number",
+        "failed": "number",
+        "skipped": "number"
+      }
+    },
+
+    "contractTests": {
+      "description": "契约测试（最重要！）",
+      "frontendContractTests": {
+        "total": "number",
+        "passed": "number",
+        "failed": "number",
+        "violations": ["string"]
+      },
+      "backendContractTests": {
+        "total": "number",
+        "passed": "number",
+        "failed": "number",
+        "violations": ["string"]
+      },
+      "contractAlignment": {
+        "passed": "boolean",
+        "message": "string"
+      }
+    },
+
+    "e2eTests": {
+      "total": "number",
+      "passed": "number",
+      "failed": "number",
+      "skipped": "number",
+      "scenarios": [
+        {
+          "name": "string",
+          "status": "passed|failed|skipped",
+          "duration": "number (ms)"
+        }
+      ]
+    },
+
+    "performanceTests": {
+      "executed": "boolean",
+      "results": {
+        "apiResponseTime": {
+          "p50": "number (ms)",
+          "p95": "number (ms)",
+          "p99": "number (ms)",
+          "target": "number (ms)",
+          "passed": "boolean"
+        },
+        "pageLoadTime": {
+          "average": "number (s)",
+          "target": "number (s)",
+          "passed": "boolean"
+        },
+        "throughput": {
+          "actual": "number (req/s)",
+          "target": "number (req/s)",
+          "passed": "boolean"
+        },
+        "concurrentUsers": {
+          "tested": "number",
+          "target": "number",
+          "passed": "boolean"
+        },
+        "errorRate": {
+          "actual": "number (percentage)",
+          "target": "number (percentage)",
+          "passed": "boolean"
+        }
+      }
+    },
+
+    "securityTests": {
+      "executed": "boolean",
+      "results": {
+        "sqlInjection": {
+          "tested": "boolean",
+          "passed": "boolean",
+          "vulnerabilities": "number"
+        },
+        "xss": {
+          "tested": "boolean",
+          "passed": "boolean",
+          "vulnerabilities": "number"
+        },
+        "csrf": {
+          "tested": "boolean",
+          "passed": "boolean",
+          "vulnerabilities": "number"
+        },
+        "authentication": {
+          "tested": "boolean",
+          "passed": "boolean",
+          "issues": ["string"]
+        },
+        "authorization": {
+          "tested": "boolean",
+          "passed": "boolean",
+          "issues": ["string"]
+        },
+        "dataEncryption": {
+          "tested": "boolean",
+          "passed": "boolean",
+          "issues": ["string"]
+        },
+        "inputValidation": {
+          "tested": "boolean",
+          "passed": "boolean",
+          "issues": ["string"]
+        },
+        "owaspTop10": {
+          "checked": "boolean",
+          "passed": "boolean",
+          "vulnerabilities": ["string"]
+        }
+      }
+    },
+
+    "testReports": {
+      "testReport": "docs/TEST_REPORT.md",
+      "coverageReport": "reports/coverage-report.html",
+      "testResults": "reports/test-results.json"
+    },
+
+    "testData": {
+      "fixtures": "tests/fixtures/test-fixtures.json",
+      "mockData": "tests/fixtures/mock-data.json"
+    }
+  },
+
+  "qualityReport": {
+    "overallTestsPassed": {
+      "passed": "boolean",
+      "totalTests": "number",
+      "passedTests": "number",
+      "failedTests": "number",
+      "passRate": "number (percentage)"
+    },
+
+    "contractTestsPassed": {
+      "passed": "boolean",
+      "description": "契约测试是否通过（最关键！）",
+      "frontendAligned": "boolean",
+      "backendAligned": "boolean",
+      "message": "string"
+    },
+
+    "coverageTargetsMet": {
+      "passed": "boolean",
+      "unitTestCoverage": {
+        "actual": "number (percentage)",
+        "target": "number (percentage)",
+        "passed": "boolean"
+      },
+      "integrationTestCoverage": {
+        "actual": "number (percentage)",
+        "target": "number (percentage)",
+        "passed": "boolean"
+      },
+      "overallCoverage": {
+        "actual": "number (percentage)",
+        "target": "number (percentage)",
+        "passed": "boolean"
+      }
+    },
+
+    "criticalPathsCovered": {
+      "passed": "boolean",
+      "totalCriticalPaths": "number",
+      "coveredPaths": "number",
+      "uncoveredPaths": ["string"]
+    },
+
+    "performanceTargetsMet": {
+      "passed": "boolean",
+      "allTargetsMet": "boolean",
+      "failedTargets": ["string"]
+    },
+
+    "securityTestsPassed": {
+      "passed": "boolean",
+      "totalVulnerabilities": "number",
+      "criticalVulnerabilities": "number",
+      "highVulnerabilities": "number",
+      "mediumVulnerabilities": "number",
+      "lowVulnerabilities": "number"
+    },
+
+    "blockingIssues": {
+      "hasBlockingIssues": "boolean",
+      "count": "number",
+      "issues": [
+        {
+          "id": "string",
+          "severity": "critical|high|medium|low",
+          "description": "string",
+          "affectedComponent": "string",
+          "testCase": "string"
+        }
+      ]
+    }
+  },
+
+  "humanCheckpoint": {
+    "required": true,
+    "status": "pending|approved|rejected",
+    "reviewedBy": "string",
+    "reviewedAt": "ISO 8601 timestamp",
+    "comments": "string",
+    "decision": "proceed_to_deployment|fix_issues|retest"
+  },
+
+  "execution": {
+    "startTime": "ISO 8601 timestamp",
+    "endTime": "ISO 8601 timestamp",
+    "duration": "number (seconds)",
+    "testExecutionTime": {
+      "unitTests": "number (seconds)",
+      "integrationTests": "number (seconds)",
+      "contractTests": "number (seconds)",
+      "e2eTests": "number (seconds)",
+      "performanceTests": "number (seconds)",
+      "securityTests": "number (seconds)"
+    }
+  },
+
+  "errors": [
+    {
+      "code": "string",
+      "message": "string",
+      "severity": "error|warning|info",
+      "testCase": "string",
+      "timestamp": "ISO 8601 timestamp"
+    }
+  ]
+}
+
+/*
+==========================================
+模板使用说明
+==========================================
+
+本模板由Testing Agent填充后生成具体的测试结果。
+
+关键字段:
+
+status.canProceedToDeployment:
+  - 是否可以进入部署阶段
+  - 只有所有关键测试通过才能为true
+
+outputs.contractTests:
+  - 最重要的测试！
+  - 验证前端API调用是否符合契约
+  - 验证后端API实现是否符合契约
+  - contractAlignment: 前后端是否对齐
+
+qualityReport.contractTestsPassed:
+  - 契约测试是否通过
+  - frontendAligned: 前端是否遵守契约
+  - backendAligned: 后端是否遵守契约
+  - 只有都为true，才能确保前后端对齐
+
+qualityReport.blockingIssues:
+  - 阻塞性问题
+  - 如果有critical或high级别的问题，不能进入部署
+
+humanCheckpoint.decision:
+  - proceed_to_deployment: 进入部署阶段
+  - fix_issues: 修复问题后重新测试
+  - retest: 重新执行测试
+
+==========================================
+测试优先级:
+
+1. 契约测试（最高优先级）
+   - 必须100%通过
+   - 验证前后端对齐
+
+2. 单元测试
+   - 覆盖率必须达标
+   - 所有测试必须通过
+
+3. 集成测试
+   - 验证模块间集成
+   - 关键集成点必须通过
+
+4. E2E测试
+   - 关键用户流程必须通过
+
+5. 性能测试
+   - 必须满足性能目标
+
+6. 安全测试
+   - 不能有critical或high级别漏洞
+
+==========================================
+使用流程:
+
+1. Testing Agent接收任务包
+2. Testing Agent执行各类测试
+3. Testing Agent生成测试报告
+4. Testing Agent填充本模板
+5. Testing Agent提交结果给Master Agent
+6. Master Agent验证测试结果
+7. Master Agent提交给人类审核
+8. 人类审核并更新humanCheckpoint字段
+9. 如果审核通过且无阻塞性问题，进入部署阶段
+
+==========================================
+*/

@@ -1,0 +1,478 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "taskType": "testing",
+  "version": "1.0.0",
+  "description": "测试任务包，由Master Agent生成，交给Testing Agent执行",
+
+  "metadata": {
+    "taskId": "{{TASK_ID}}",
+    "projectId": "{{PROJECT_ID}}",
+    "projectName": "{{PROJECT_NAME}}",
+    "createdBy": "master-agent",
+    "assignedTo": "testing-agent",
+    "createdAt": "{{TIMESTAMP}}",
+    "priority": "{{PRIORITY}}",
+    "estimatedHours": {{ESTIMATED_HOURS}}
+  },
+
+  "input": {
+    "contracts": {
+      "apiContractPath": "{{API_CONTRACT_PATH}}",
+      "dataContractPath": "{{DATA_CONTRACT_PATH}}"
+    },
+
+    "requirements": {
+      "prdPath": "{{PRD_PATH}}",
+      "userStoriesPath": "{{USER_STORIES_PATH}}",
+      "functionalRequirementsPath": "{{FUNCTIONAL_REQUIREMENTS_PATH}}"
+    },
+
+    "codebase": {
+      "frontendPath": "{{FRONTEND_PATH}}",
+      "backendPath": "{{BACKEND_PATH}}",
+      "databasePath": "{{DATABASE_PATH}}"
+    },
+
+    "projectStructure": {
+      "outputDirectory": "{{OUTPUT_DIRECTORY}}",
+      "testsDirectory": "{{TESTS_DIRECTORY}}",
+      "reportsDirectory": "{{REPORTS_DIRECTORY}}"
+    }
+  },
+
+  "testingScope": {
+    "unitTesting": {
+      "enabled": true,
+      "coverageTarget": {{UNIT_TEST_COVERAGE}},
+      "frameworks": {
+        "frontend": "{{FRONTEND_TEST_FRAMEWORK}}",
+        "backend": "{{BACKEND_TEST_FRAMEWORK}}"
+      }
+    },
+    "integrationTesting": {
+      "enabled": true,
+      "coverageTarget": {{INTEGRATION_TEST_COVERAGE}},
+      "scope": [
+        "API endpoints",
+        "Database operations",
+        "Service layer",
+        "External integrations"
+      ]
+    },
+    "contractTesting": {
+      "enabled": true,
+      "description": "验证前后端是否遵守契约",
+      "tools": ["Pact", "Spring Cloud Contract"]
+    },
+    "e2eTesting": {
+      "enabled": {{E2E_ENABLED}},
+      "framework": "{{E2E_FRAMEWORK}}",
+      "scope": [
+        "Critical user flows",
+        "End-to-end scenarios"
+      ]
+    },
+    "performanceTesting": {
+      "enabled": {{PERFORMANCE_ENABLED}},
+      "tools": ["JMeter", "k6"],
+      "targets": {
+        "responseTime": "{{RESPONSE_TIME_TARGET}}",
+        "throughput": "{{THROUGHPUT_TARGET}}",
+        "concurrentUsers": {{CONCURRENT_USERS}}
+      }
+    },
+    "securityTesting": {
+      "enabled": {{SECURITY_ENABLED}},
+      "scope": [
+        "OWASP Top 10",
+        "Authentication/Authorization",
+        "Input validation",
+        "SQL injection",
+        "XSS",
+        "CSRF"
+      ]
+    }
+  },
+
+  "expectedOutput": {
+    "unitTests": {
+      "description": "单元测试",
+      "frontend": {
+        "path": "{{FRONTEND_PATH}}/src/**/__tests__/*.test.tsx",
+        "coverage": [
+          "Components",
+          "Hooks",
+          "Utils",
+          "Services"
+        ]
+      },
+      "backend": {
+        "path": "{{BACKEND_PATH}}/src/test/java/",
+        "coverage": [
+          "Service层",
+          "Repository层",
+          "Util类",
+          "Mapper类"
+        ]
+      }
+    },
+
+    "integrationTests": {
+      "description": "集成测试",
+      "frontend": {
+        "path": "{{FRONTEND_PATH}}/tests/integration/",
+        "coverage": [
+          "API integration",
+          "State management",
+          "Routing"
+        ]
+      },
+      "backend": {
+        "path": "{{BACKEND_PATH}}/src/test/java/integration/",
+        "coverage": [
+          "Controller层",
+          "Database operations",
+          "External API calls"
+        ]
+      }
+    },
+
+    "contractTests": {
+      "description": "契约测试",
+      "files": [
+        {
+          "name": "api-contract.test.ts",
+          "description": "验证前端API调用符合契约"
+        },
+        {
+          "name": "ApiContractTest.java",
+          "description": "验证后端API实现符合契约"
+        }
+      ],
+      "outputPath": "{{TESTS_DIRECTORY}}/contract/"
+    },
+
+    "e2eTests": {
+      "description": "端到端测试",
+      "files": [
+        {
+          "name": "{{feature}}.spec.ts",
+          "description": "{{FEATURE_DESCRIPTION}}的E2E测试"
+        }
+      ],
+      "outputPath": "{{TESTS_DIRECTORY}}/e2e/"
+    },
+
+    "performanceTests": {
+      "description": "性能测试",
+      "files": [
+        {
+          "name": "load-test.jmx",
+          "description": "JMeter负载测试脚本"
+        },
+        {
+          "name": "stress-test.js",
+          "description": "k6压力测试脚本"
+        }
+      ],
+      "outputPath": "{{TESTS_DIRECTORY}}/performance/"
+    },
+
+    "securityTests": {
+      "description": "安全测试",
+      "files": [
+        {
+          "name": "security-scan-report.md",
+          "description": "安全扫描报告"
+        },
+        {
+          "name": "owasp-test-results.json",
+          "description": "OWASP测试结果"
+        }
+      ],
+      "outputPath": "{{TESTS_DIRECTORY}}/security/"
+    },
+
+    "testReports": {
+      "description": "测试报告",
+      "files": [
+        {
+          "name": "TEST_REPORT.md",
+          "description": "综合测试报告",
+          "sections": [
+            "测试概述",
+            "测试范围",
+            "测试结果汇总",
+            "单元测试结果",
+            "集成测试结果",
+            "契约测试结果",
+            "E2E测试结果",
+            "性能测试结果",
+            "安全测试结果",
+            "代码覆盖率",
+            "问题列表",
+            "建议"
+          ]
+        },
+        {
+          "name": "coverage-report.html",
+          "description": "代码覆盖率报告"
+        },
+        {
+          "name": "test-results.json",
+          "description": "测试结果JSON"
+        }
+      ],
+      "outputPath": "{{REPORTS_DIRECTORY}}"
+    },
+
+    "testData": {
+      "description": "测试数据",
+      "files": [
+        {
+          "name": "test-fixtures.json",
+          "description": "测试固定数据"
+        },
+        {
+          "name": "mock-data.json",
+          "description": "Mock数据"
+        }
+      ],
+      "outputPath": "{{TESTS_DIRECTORY}}/fixtures/"
+    }
+  },
+
+  "requirements": {
+    "contractCompliance": {
+      "description": "契约测试要求",
+      "checks": [
+        "前端API调用必须符合API契约",
+        "后端API实现必须符合API契约",
+        "请求和响应数据结构必须与契约一致",
+        "HTTP状态码必须与契约一致",
+        "错误响应格式必须与契约一致"
+      ]
+    },
+
+    "coverageTargets": {
+      "description": "覆盖率目标",
+      "targets": {
+        "unitTest": "{{UNIT_TEST_COVERAGE}}%",
+        "integrationTest": "{{INTEGRATION_TEST_COVERAGE}}%",
+        "overall": "{{OVERALL_COVERAGE}}%"
+      },
+      "criticalPaths": {
+        "coverage": "100%",
+        "description": "关键业务路径必须100%覆盖"
+      }
+    },
+
+    "testQuality": {
+      "description": "测试质量要求",
+      "standards": [
+        "测试用例必须独立，不依赖执行顺序",
+        "测试用例必须可重复执行",
+        "测试用例必须有清晰的描述",
+        "测试用例必须覆盖正常和异常场景",
+        "测试用例必须有断言",
+        "避免测试代码重复，使用测试工具类"
+      ]
+    },
+
+    "performanceTargets": {
+      "description": "性能测试目标",
+      "targets": {
+        "apiResponseTime": "{{API_RESPONSE_TIME}}ms (P95)",
+        "pageLoadTime": "{{PAGE_LOAD_TIME}}s",
+        "throughput": "{{THROUGHPUT}} req/s",
+        "concurrentUsers": {{CONCURRENT_USERS}},
+        "errorRate": "< {{ERROR_RATE}}%"
+      }
+    },
+
+    "securityChecks": {
+      "description": "安全测试检查项",
+      "checks": [
+        "SQL注入防护",
+        "XSS防护",
+        "CSRF防护",
+        "认证和授权",
+        "敏感数据加密",
+        "输入验证",
+        "错误信息不泄露敏感信息",
+        "会话管理安全",
+        "密码强度要求",
+        "API限流"
+      ]
+    }
+  },
+
+  "guidelines": {
+    "mustFollow": [
+      "遵循《协同开发协议》中的测试规范",
+      "必须执行契约测试，验证前后端对齐",
+      "单元测试覆盖率必须达标",
+      "关键业务路径必须有E2E测试",
+      "所有测试必须通过才能进入部署阶段",
+      "测试失败必须记录详细日志",
+      "性能测试必须达到目标",
+      "安全测试必须通过OWASP检查"
+    ],
+    "shouldConsider": [
+      "测试金字塔原则（单元测试 > 集成测试 > E2E测试）",
+      "测试左移（尽早测试）",
+      "自动化测试优先",
+      "测试数据管理",
+      "测试环境隔离",
+      "持续集成中运行测试"
+    ],
+    "bestPractices": [
+      "使用AAA模式（Arrange-Act-Assert）",
+      "使用有意义的测试名称",
+      "一个测试只测试一个功能点",
+      "使用Mock隔离外部依赖",
+      "使用测试固定数据（Fixtures）",
+      "定期维护测试代码",
+      "测试代码也要遵循编码规范"
+    ]
+  },
+
+  "validation": {
+    "requiredFiles": [
+      "TEST_REPORT.md",
+      "coverage-report.html",
+      "test-results.json"
+    ],
+    "qualityChecks": [
+      {
+        "check": "所有单元测试通过",
+        "severity": "error"
+      },
+      {
+        "check": "所有集成测试通过",
+        "severity": "error"
+      },
+      {
+        "check": "契约测试通过",
+        "severity": "error"
+      },
+      {
+        "check": "单元测试覆盖率达标",
+        "threshold": "{{UNIT_TEST_COVERAGE}}%",
+        "severity": "error"
+      },
+      {
+        "check": "集成测试覆盖率达标",
+        "threshold": "{{INTEGRATION_TEST_COVERAGE}}%",
+        "severity": "warning"
+      },
+      {
+        "check": "E2E测试通过",
+        "severity": "error"
+      },
+      {
+        "check": "性能测试达标",
+        "severity": "warning"
+      },
+      {
+        "check": "安全测试通过",
+        "severity": "error"
+      }
+    ]
+  },
+
+  "humanCheckpoint": {
+    "required": true,
+    "description": "测试完成后，必须由人类审核测试报告",
+    "checkpoints": [
+      "测试覆盖率是否达标",
+      "是否有阻塞性bug",
+      "性能是否满足要求",
+      "安全测试是否通过",
+      "是否可以进入部署阶段"
+    ],
+    "approvalRequired": true
+  },
+
+  "contextSharing": {
+    "sharedWith": [
+      "deployment-agent",
+      "master-agent"
+    ],
+    "sharedArtifacts": [
+      "TEST_REPORT.md",
+      "coverage-report.html",
+      "test-results.json"
+    ]
+  }
+}
+
+/*
+==========================================
+模板使用说明
+==========================================
+
+本模板由Master Agent填充后生成具体的测试任务包。
+
+占位符说明:
+
+任务元数据:
+  {{TASK_ID}}               - 任务唯一标识
+  {{PROJECT_ID}}            - 项目ID
+  {{PROJECT_NAME}}          - 项目名称
+  {{TIMESTAMP}}             - 任务创建时间戳
+  {{PRIORITY}}              - 任务优先级
+  {{ESTIMATED_HOURS}}       - 预估工时
+
+输入文件路径:
+  {{API_CONTRACT_PATH}}     - API契约路径
+  {{DATA_CONTRACT_PATH}}    - 数据契约路径
+  {{PRD_PATH}}              - PRD文档路径
+  {{USER_STORIES_PATH}}     - 用户故事路径
+  {{FUNCTIONAL_REQUIREMENTS_PATH}} - 功能需求路径
+  {{FRONTEND_PATH}}         - 前端代码路径
+  {{BACKEND_PATH}}          - 后端代码路径
+  {{DATABASE_PATH}}         - 数据库脚本路径
+
+项目结构:
+  {{OUTPUT_DIRECTORY}}      - 输出目录
+  {{TESTS_DIRECTORY}}       - 测试目录
+  {{REPORTS_DIRECTORY}}     - 报告目录
+
+测试配置:
+  {{UNIT_TEST_COVERAGE}}    - 单元测试覆盖率目标（如：80）
+  {{INTEGRATION_TEST_COVERAGE}} - 集成测试覆盖率目标（如：70）
+  {{OVERALL_COVERAGE}}      - 总体覆盖率目标（如：75）
+  {{FRONTEND_TEST_FRAMEWORK}} - 前端测试框架（Jest/Vitest）
+  {{BACKEND_TEST_FRAMEWORK}} - 后端测试框架（JUnit/TestNG）
+  {{E2E_ENABLED}}           - 是否启用E2E测试（true/false）
+  {{E2E_FRAMEWORK}}         - E2E测试框架（Playwright/Cypress）
+  {{PERFORMANCE_ENABLED}}   - 是否启用性能测试（true/false）
+  {{SECURITY_ENABLED}}      - 是否启用安全测试（true/false）
+
+性能目标:
+  {{RESPONSE_TIME_TARGET}}  - 响应时间目标（如：200ms）
+  {{THROUGHPUT_TARGET}}     - 吞吐量目标（如：1000 req/s）
+  {{CONCURRENT_USERS}}      - 并发用户数（如：100）
+  {{API_RESPONSE_TIME}}     - API响应时间（如：200）
+  {{PAGE_LOAD_TIME}}        - 页面加载时间（如：3）
+  {{THROUGHPUT}}            - 吞吐量（如：1000）
+  {{ERROR_RATE}}            - 错误率（如：1）
+
+测试用例:
+  {{feature}}               - 功能名称
+  {{FEATURE_DESCRIPTION}}   - 功能描述
+
+==========================================
+使用流程:
+
+1. Frontend/Backend/Data Agent完成开发
+2. Master Agent填充本模板的所有占位符
+3. Master Agent将任务包发送给Testing Agent
+4. Testing Agent执行各类测试
+5. Testing Agent生成测试报告
+6. 人类审核测试报告
+7. 测试通过后，进入部署阶段
+
+==========================================
+*/
